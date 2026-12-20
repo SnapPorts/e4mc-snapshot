@@ -76,4 +76,18 @@ public abstract class ConnectionMixin implements DialtoneConnectionExtensions {
             ci.cancel();
         }
     }
+
+    @Inject(method = "setInboundEncryptionKey", at = @At("HEAD"), cancellable = true)
+    private void killDoubleInboundEncryption(Cipher cipher, CallbackInfo ci) {
+        if (channel instanceof DialtoneChannel) {
+            ci.cancel();
+        }
+    }
+
+    @Inject(method = "setOutboundEncryptionKey", at = @At("HEAD"), cancellable = true)
+    private void killDoubleOutboundEncryption(Cipher cipher, CallbackInfo ci) {
+        if (channel instanceof DialtoneChannel) {
+            ci.cancel();
+        }
+    }
 }

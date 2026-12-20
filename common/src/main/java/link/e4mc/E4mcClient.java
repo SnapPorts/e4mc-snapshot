@@ -36,20 +36,7 @@ public class E4mcClient {
         }
         dispatcher.register(
                 Commands.literal("e4mc")
-                        .requires(src -> {
-                            if (src.getServer() == null) {
-                                return false;
-                            }
-                            if (src.getServer().isDedicatedServer()) {
-                                return Commands.hasPermission(Commands.LEVEL_OWNERS).test(src);
-                            } else {
-                                try {
-                                    return Mirror.isSingleplayerOwner(src.getServer(), src.getPlayerOrException());
-                                } catch (CommandSyntaxException e) {
-                                    return false;
-                                }
-                            }
-                        })
+                        .requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_OWNER)))
                         .then(Commands.literal("stop").executes(ctx -> {
                             if ((session != null) && (session.state != QuiclimeSession.State.STOPPED)) {
                                 session.stop();
